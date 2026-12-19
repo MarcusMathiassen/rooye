@@ -1,7 +1,7 @@
 import Foundation
 
 /// 4x5 row-major RGBA color transformation matrix matching QuartzCore's CAColorMatrix layout.
-public struct CalmColorMatrix: Equatable, Sendable {
+public struct RooyeColorMatrix: Equatable, Sendable {
     public var m11, m12, m13, m14, m15: Float
     public var m21, m22, m23, m24, m25: Float
     public var m31, m32, m33, m34, m35: Float
@@ -19,7 +19,7 @@ public struct CalmColorMatrix: Equatable, Sendable {
         self.m41 = m41; self.m42 = m42; self.m43 = m43; self.m44 = m44; self.m45 = m45
     }
 
-    public static let identity = CalmColorMatrix(
+    public static let identity = RooyeColorMatrix(
         m11: 1, m12: 0, m13: 0, m14: 0, m15: 0,
         m21: 0, m22: 1, m23: 0, m24: 0, m25: 0,
         m31: 0, m32: 0, m33: 1, m34: 0, m35: 0,
@@ -76,7 +76,7 @@ public enum ColorTemperature {
         blueLightReduction: Double,
         glareSoftening: Double,
         melanopicWeight: Double = 0.0
-    ) -> CalmColorMatrix {
+    ) -> RooyeColorMatrix {
         let warm = ComfortConfiguration.clamp(blueLightReduction)
         let glare = ComfortConfiguration.clamp(glareSoftening)
 
@@ -97,7 +97,7 @@ public enum ColorTemperature {
         let lg: Float = 0.7152 * desat
         let lb: Float = 0.0722 * desat
 
-        return CalmColorMatrix(
+        return RooyeColorMatrix(
             m11: (keep + lr) * mult.r, m12: lg * mult.r,          m13: lb * mult.r,          m14: 0, m15: 0,
             m21: lr * mult.g,          m22: (keep + lg) * mult.g, m23: lb * mult.g,          m24: 0, m25: 0,
             m31: lr * mult.b,          m32: lg * mult.b,          m33: (keep + lb) * mult.b, m34: 0, m35: 0,

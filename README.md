@@ -1,25 +1,24 @@
-# CalmEye
+# rooye
 
-A lightweight, native macOS menu bar app for comfortable 24/7 screen viewing—grounded in optometry, visual ergonomics, and CIE S 026 circadian photobiology.
+A small macOS menu bar app for comfortable all-day screen viewing.
 
-**[Visit Website & Free Download](https://marcusmathiassen.github.io/rooye/)** · **[Latest macOS Release](https://github.com/MarcusMathiassen/rooye/releases/latest/download/CalmEye-macOS.zip)**
+[Website & Download](https://marcusmathiassen.github.io/rooye/) · [Download rooye-macOS.zip](https://github.com/MarcusMathiassen/rooye/releases/latest/download/rooye-macOS.zip)
 
-![CalmEye Before and After](docs/assets/before-after.png)
+![rooye before and after](docs/assets/before-after.png)
 
-## Features
+## What it does
 
-- **Zero-GPU 10-Bit Hardware Color Pipeline**: Blue/cyan-light reduction (CIE S 026 melanopic attenuation), glare softening, and **Matte Paper** cubic Bézier highlight roll-off run inside the Apple Silicon display controller's native 1024-entry hardware LUT (`0%` GPU).
-- **Crisp Focus, Gentle Edge Blur & Warm Vignette**: Keeps your central reading zone sharp (`0%` default focus blur) while softly blurring and vignetting peripheral edges—gliding smoothly behind your pointer with 16-bit (`65,536`-level) band-free masks.
-- **Circadian Auto-Schedule**: Optional bedtime-aware schedule transitioning smoothly through Daytime → Sunset → Pre-Sleep → Deep Night.
-- **Active-Time 20-20-20 Eye Breaks**: Counts only active screen time (pausing when idle and resetting after natural rests), then softly blurs the screen for 20 seconds with a non-activating Liquid Glass countdown pill.
-- **Native macOS Liquid Glass & Ultra-Lightweight**: Built purely in Swift, AppKit, SwiftUI, and QuartzCore (`~460 KB` binary, `0%` idle CPU, zero Screen Recording or Accessibility permissions).
+- **10-bit hardware color pipeline**: Cuts blue-cyan light (CIE S 026 melanopic curve), softens glare, and rolls off harsh whites with a Matte Paper cubic Bézier curve directly in the display controller's native 1024-entry LUT (`0%` GPU).
+- **Sharp center, soft edges**: Keeps text crisp where you read while gently blurring and vignetting peripheral edges with 16-bit (65,536-level) band-free masks that glide smoothly behind your pointer.
+- **Circadian Auto**: Optional bedtime-aware schedule transitioning smoothly across daytime, sunset, pre-sleep, and night.
+- **Active-time 20-20-20 breaks**: Tracks active screen time only (pausing when idle) and shows a calm, skippable 20-second break overlay.
+- **Native & lightweight**: Pure Swift, AppKit, SwiftUI Liquid Glass, and QuartzCore (~460 KB binary, 0% idle CPU, zero permissions).
 
-## Build from Source
+## Build from source
 
 ```bash
-chmod +x scripts/build-app.sh
 ./scripts/build-app.sh
-open build/CalmEye.app
+open build/rooye.app
 ```
 
 Run tests:

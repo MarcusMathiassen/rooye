@@ -1,8 +1,8 @@
 import XCTest
 import CoreGraphics
-@testable import CalmEyeCore
+@testable import RooyeCore
 
-final class CalmEyeCoreTests: XCTestCase {
+final class RooyeCoreTests: XCTestCase {
 
     // MARK: - Color Temperature & Blue Light Math
 
@@ -135,7 +135,7 @@ final class CalmEyeCoreTests: XCTestCase {
 
     @MainActor
     func testSettingsPersistenceAndPresetMatching() {
-        let suiteName = "com.calmeye.tests.\(UUID().uuidString)"
+        let suiteName = "com.rooye.tests.\(UUID().uuidString)"
         guard let defaults = UserDefaults(suiteName: suiteName) else {
             XCTFail("Failed to create isolated UserDefaults suite")
             return

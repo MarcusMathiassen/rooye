@@ -2,24 +2,24 @@
 import PackageDescription
 
 let package = Package(
-    name: "CalmEye",
+    name: "rooye",
     platforms: [
         .macOS(.v26)
     ],
     products: [
         .library(
-            name: "CalmEyeCore",
-            targets: ["CalmEyeCore"]
+            name: "RooyeCore",
+            targets: ["RooyeCore"]
         ),
         .executable(
-            name: "CalmEye",
-            targets: ["CalmEye"]
+            name: "rooye",
+            targets: ["rooye"]
         )
     ],
     targets: [
         .target(
-            name: "CalmEyeCore",
-            path: "Sources/CalmEyeCore",
+            name: "RooyeCore",
+            path: "Sources/RooyeCore",
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("QuartzCore"),
@@ -28,18 +28,18 @@ let package = Package(
             ]
         ),
         .executableTarget(
-            name: "CalmEye",
-            dependencies: ["CalmEyeCore"],
-            path: "Sources/CalmEye",
+            name: "rooye",
+            dependencies: ["RooyeCore"],
+            path: "Sources/rooye",
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("SwiftUI")
             ]
         ),
         .testTarget(
-            name: "CalmEyeTests",
-            dependencies: ["CalmEyeCore"],
-            path: "Tests/CalmEyeTests"
+            name: "RooyeTests",
+            dependencies: ["RooyeCore"],
+            path: "Tests/RooyeTests"
         )
     ]
 )

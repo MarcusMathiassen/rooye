@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-APP_NAME="CalmEye"
+APP_NAME="rooye"
 BUNDLE_DIR="$ROOT_DIR/build/${APP_NAME}.app"
 CONTENTS_DIR="$BUNDLE_DIR/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
@@ -33,15 +33,15 @@ cat > "$CONTENTS_DIR/Info.plist" << 'EOF'
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleExecutable</key>
-    <string>CalmEye</string>
+    <string>rooye</string>
     <key>CFBundleIdentifier</key>
-    <string>com.calmeye.menubar</string>
+    <string>com.marcusmathiassen.rooye</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>CalmEye</string>
+    <string>rooye</string>
     <key>CFBundleDisplayName</key>
-    <string>CalmEye</string>
+    <string>rooye</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

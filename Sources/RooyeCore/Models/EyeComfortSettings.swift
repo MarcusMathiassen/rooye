@@ -159,24 +159,24 @@ public struct ComfortConfiguration: Equatable, Codable, Sendable {
     }
 }
 
-/// Persistent observable state driving the CalmEye overlays and menu bar UI.
+/// Persistent observable state driving the rooye overlays and menu bar UI.
 @MainActor
 public final class EyeComfortSettings: ObservableObject {
     private enum StorageKey {
-        static let settingsVersion = "calmeye.settingsVersion"
-        static let isEnabled = "calmeye.isEnabled"
-        static let blueLightReduction = "calmeye.blueLightReduction"
-        static let softness = "calmeye.softness"
-        static let edgeBlur = "calmeye.edgeBlur"
-        static let vignette = "calmeye.vignette"
-        static let glareSoftening = "calmeye.glareSoftening"
-        static let matteHighlights = "calmeye.matteHighlights"
-        static let hideFromScreenshots = "calmeye.hideFromScreenshots"
-        static let followPointer = "calmeye.followPointer"
-        static let circadianAutoSchedule = "calmeye.circadianAutoSchedule"
-        static let bedtimeHour = "calmeye.bedtimeHour"
-        static let blinkCueEnabled = "calmeye.blinkCueEnabled"
-        static let breakReminderEnabled = "calmeye.breakReminderEnabled"
+        static let settingsVersion = "rooye.settingsVersion"
+        static let isEnabled = "rooye.isEnabled"
+        static let blueLightReduction = "rooye.blueLightReduction"
+        static let softness = "rooye.softness"
+        static let edgeBlur = "rooye.edgeBlur"
+        static let vignette = "rooye.vignette"
+        static let glareSoftening = "rooye.glareSoftening"
+        static let matteHighlights = "rooye.matteHighlights"
+        static let hideFromScreenshots = "rooye.hideFromScreenshots"
+        static let followPointer = "rooye.followPointer"
+        static let circadianAutoSchedule = "rooye.circadianAutoSchedule"
+        static let bedtimeHour = "rooye.bedtimeHour"
+        static let blinkCueEnabled = "rooye.blinkCueEnabled"
+        static let breakReminderEnabled = "rooye.breakReminderEnabled"
     }
 
     private static let currentSettingsVersion = 3

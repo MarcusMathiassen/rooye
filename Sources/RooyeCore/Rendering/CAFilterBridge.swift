@@ -15,7 +15,7 @@ public enum CAFilterBridge {
             return nil
         }
         let layer = backdropClass.init()
-        layer.name = "CalmEyeBackdrop"
+        layer.name = "RooyeBackdrop"
         layer.masksToBounds = true
         layer.setValue(true, forKey: "enabled")
         layer.setValue(true, forKey: "windowServerAware")
@@ -39,7 +39,7 @@ public enum CAFilterBridge {
     }
 
     /// Creates a `colorMatrix` CAFilter for blue-light reduction and glare softening.
-    public static func makeColorMatrixFilter(matrix: CalmColorMatrix) -> NSObject? {
+    public static func makeColorMatrixFilter(matrix: RooyeColorMatrix) -> NSObject? {
         guard let filter = makeFilter(type: "colorMatrix") else {
             return nil
         }
@@ -78,7 +78,7 @@ public enum CAFilterBridge {
         return filter
     }
 
-    public static let variableBlurFilterName = "calmVariableBlur"
+    public static let variableBlurFilterName = "rooyeVariableBlur"
 
     /// Creates a `variableBlur` CAFilter using a radial mask image so edges blur slightly more than the center.
     public static func makeVariableBlurFilter(radius: Double, maskImage: CGImage) -> NSObject? {

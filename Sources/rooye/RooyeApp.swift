@@ -1,7 +1,7 @@
 import AppKit
 import Darwin
 import SwiftUI
-import CalmEyeCore
+import RooyeCore
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -55,12 +55,12 @@ private struct MenuBarIconLabel: View {
     var body: some View {
         Image(systemName: settings.isEffectivelyActive ? "eye.fill" : "eye.slash")
             .symbolRenderingMode(.hierarchical)
-            .help(settings.isEffectivelyActive ? "CalmEye — Active" : "CalmEye — Off")
+            .help(settings.isEffectivelyActive ? "rooye — Active" : "rooye — Off")
     }
 }
 
 @main
-struct CalmEyeApp: App {
+struct RooyeApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {

@@ -1,6 +1,6 @@
 import AppKit
 import SwiftUI
-import CalmEyeCore
+import RooyeCore
 
 struct MenuBarContentView: View {
     @ObservedObject var settings: EyeComfortSettings
@@ -90,7 +90,7 @@ struct MenuBarContentView: View {
             .glassEffect(.regular.interactive(), in: .circle)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("CalmEye")
+                Text("rooye")
                     .font(.system(size: 14.5, weight: .semibold, design: .rounded))
 
                 HStack(spacing: 5) {

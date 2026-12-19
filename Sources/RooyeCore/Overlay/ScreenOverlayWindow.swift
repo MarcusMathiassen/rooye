@@ -124,7 +124,7 @@ public final class ScreenOverlayWindow: NSWindow {
 
         let bounds = NSRect(origin: .zero, size: screen.frame.size)
 
-        edgeBlurMaskLayer.name = "CalmEyeEdgeBlurMask"
+        edgeBlurMaskLayer.name = "RooyeEdgeBlurMask"
         edgeBlurMaskLayer.contentsGravity = .resize
         edgeBlurMaskLayer.magnificationFilter = .linear
         edgeBlurMaskLayer.minificationFilter = .linear
@@ -144,7 +144,7 @@ public final class ScreenOverlayWindow: NSWindow {
             container.addSublayer(fallbackTintLayer)
         }
 
-        vignetteLayer.name = "CalmEyeVignette"
+        vignetteLayer.name = "RooyeVignette"
         vignetteLayer.contentsScale = screen.backingScaleFactor
         vignetteLayer.contentsGravity = .resize
         vignetteLayer.magnificationFilter = .linear
@@ -154,7 +154,7 @@ public final class ScreenOverlayWindow: NSWindow {
         vignetteLayer.isHidden = true
         container.addSublayer(vignetteLayer)
 
-        blinkCueLayer.name = "CalmEyeBlinkCue"
+        blinkCueLayer.name = "RooyeBlinkCue"
         blinkCueLayer.frame = bounds
         blinkCueLayer.autoresizingMask = [.layerWidthSizable, .layerHeightSizable]
         blinkCueLayer.contentsScale = screen.backingScaleFactor
