@@ -287,60 +287,38 @@ body.rooye-off .rooye-vignette {
   color: var(--ink);
 }
 
-/* Interactive live reading surface (real #FFF paper + dark code under live LUT & pointer focus) */
-.live-surface {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.surface-code,
+/* Live white reading surface under the active filter */
 .surface-paper {
   border-radius: 6px;
-  padding: 20px 22px;
+  padding: 26px 28px;
   border: 1px solid var(--rule-strong);
-  font-size: 13px;
-}
-
-.surface-code {
-  background: #0d0e12;
-  color: #d7deeb;
-  font-family: var(--mono);
-  line-height: 1.65;
-  overflow-x: auto;
-}
-
-.surface-code .c-dim { color: #677285; }
-.surface-code .c-kw { color: #c78ff2; }
-.surface-code .c-fn { color: #6ec4ff; }
-.surface-code .c-num { color: #f4be70; }
-
-.surface-paper {
   background: #ffffff;
   color: #1c1d21;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .surface-paper .paper-kicker {
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
+  font-size: 11px;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: #2c66d6;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .surface-paper h3 {
-  margin: 0 0 8px;
-  font-size: 17px;
+  margin: 0 0 10px;
+  font-size: 19px;
   font-weight: 600;
   color: #111215;
+  letter-spacing: -0.015em;
 }
 
 .surface-paper p {
   margin: 0 0 10px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: #363942;
+  max-width: 62ch;
 }
 
 .surface-paper p:last-child {
@@ -426,39 +404,6 @@ figcaption {
   align-items: start;
 }
 
-/* Specification table */
-.specs {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-.specs tr {
-  border-bottom: 1px solid var(--rule);
-}
-
-.specs tr:first-child {
-  border-top: 1px solid var(--rule);
-}
-
-.specs th {
-  text-align: left;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink-soft);
-  padding: 13px 20px 13px 0;
-  width: 200px;
-  vertical-align: top;
-}
-
-.specs td {
-  padding: 13px 0;
-  color: var(--ink);
-  vertical-align: top;
-}
-
-.specs code,
 .install code {
   font-family: var(--mono);
   font-size: 12px;
@@ -711,16 +656,11 @@ body.rooye-off .dock-dot {
 
 @media (max-width: 720px) {
   .intro,
-  .live-surface,
   .block-head,
   .pair,
   .install-body {
     grid-template-columns: 1fr;
     gap: 16px;
-  }
-
-  .specs th {
-    width: 130px;
   }
 
   .topbar,

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>rooye — macOS menubar app for comfortable screen viewing</title>
-  <meta name="description" content="rooye is a small, free macOS menubar app that cuts blue-cyan light and harsh white glare in a 10-bit hardware LUT while keeping your focus area sharp and gently softening screen edges.">
+  <title>rooye — comfortable all-day screen viewing for macOS</title>
+  <meta name="description" content="rooye is a free macOS menubar app that softens harsh white screens and blue light while keeping your reading area sharp and gently blurring the edges.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Inline SVG LUT replicating RooyeCore's exact HardwareDisplayLUT + Matte Paper cubic Bézier curve -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Inline SVG color & matte curve replicating rooye live on the page -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden" aria-hidden="true">
     <defs>
       <filter id="rooye-lut" color-interpolation-filters="sRGB">
         <feComponentTransfer>
@@ -21,7 +21,7 @@
     </defs>
   </svg>
 
-  <!-- Live pointer-following edge blur + warm vignette running on the website itself -->
+  <!-- Live pointer-following edge blur + warm vignette -->
   <div class="rooye-edge-blur" aria-hidden="true"></div>
   <div class="rooye-vignette" aria-hidden="true"></div>
 
@@ -43,7 +43,7 @@
       <header class="topbar">
         <a class="wordmark" href="#">rooye</a>
         <div class="meta">
-          v1.0.0 &middot; macOS 26+ &middot; Apple Silicon &middot;
+          macOS &middot; Free &middot;
           <a href="https://github.com/MarcusMathiassen/rooye" target="_blank" rel="noopener">GitHub</a>
         </div>
       </header>
@@ -52,59 +52,45 @@
         <div>
           <h1>You are experiencing rooye right now.</h1>
           <p>
-            Move your pointer around this page. The warm 10-bit matte curve, crisp center focus, and soft vignetted edges are running live here—just like the native macOS menubar app.
+            Move your pointer around this page. Harsh whites soften into warm paper, your focus area stays clear, and the outer edges gently blur and darken out of the way.
           </p>
         </div>
         <div class="download-block">
           <a class="download-btn" href="https://github.com/MarcusMathiassen/rooye/releases/latest/download/rooye-macOS.zip">
-            <span>Download rooye.zip</span>
-            <span class="size">Free &middot; 181 KB</span>
+            <span>Download for macOS</span>
+            <span class="size">Free</span>
           </a>
           <div class="download-sub">
-            Open source &middot; Zero permissions &middot; <a href="https://github.com/MarcusMathiassen/rooye" target="_blank" rel="noopener">Source code</a>
+            Open source &middot; <a href="https://github.com/MarcusMathiassen/rooye" target="_blank" rel="noopener">Source on GitHub</a>
           </div>
         </div>
       </section>
 
-      <!-- Live contrast test surface: real dark code + real #FFFFFF reading surface under the active LUT -->
+      <!-- Live white reading surface so visitors can immediately feel the difference when toggling rooye -->
       <figure>
-        <div class="live-surface">
-          <div class="surface-code" aria-label="Dark code sample affected live by rooye">
-<span class="c-dim">// Dark mode stays anchored at pure black</span>
-<span class="c-kw">let</span> tables = HardwareDisplayLUT.<span class="c-fn">buildTables</span>(
-  for: config,
-  capacity: <span class="c-num">1024</span> <span class="c-dim">// native 10-bit LUT</span>
-)
-<span class="c-dim">// Matte Paper compresses only >72% highlights</span>
-<span class="c-kw">let</span> y = <span class="c-fn">evaluateCubicBezier</span>(matte, at: x)
-r[i] = y * mult.r
-g[i] = y * mult.g
-b[i] = y * mult.b
-          </div>
-          <div class="surface-paper" aria-label="White reading sample affected live by rooye">
-            <div class="paper-kicker">Live Matte Paper Surface (#FFFFFF)</div>
-            <h3>Toggle rooye off in the corner to feel the glare.</h3>
-            <p>
-              This card is raw <code>#ffffff</code> white. With rooye active, its highlights roll off gently into warm ivory paper while the dark code beside it stays deep and crisp.
-            </p>
-            <p>
-              Move your pointer away from this card and notice how the outer edges soften without ever blurring the text you are reading.
-            </p>
-          </div>
+        <div class="surface-paper" aria-label="White reading sample affected live by rooye">
+          <div class="paper-kicker">Try toggling rooye off in the bottom-right corner</div>
+          <h3>Harsh white pages feel like warm paper instead of a lamp.</h3>
+          <p>
+            This box is pure white. With rooye on, bright documents, articles, and websites calm down into soft warm ivory while dark areas stay deep and comfortable.
+          </p>
+          <p>
+            Move your cursor away from this text and notice the edges soften smoothly while whatever you are reading stays crisp.
+          </p>
         </div>
         <figcaption>
           <span class="fig-num">live</span>
-          <span>Use the floating rooye control panel in the bottom-right corner to toggle or tune this page live.</span>
+          <span>Use the floating panel in the bottom-right corner to toggle presets or adjust the sliders live.</span>
         </figcaption>
       </figure>
 
       <section class="block">
         <div class="block-head">
-          <div class="block-label">01 / Demo</div>
+          <div class="block-label">01 / Focus</div>
           <div class="block-copy">
             <h2>Sharp where you read. Soft around the edges.</h2>
             <p>
-              Blurring text directly under your gaze forces involuntary refocusing. rooye leaves the focus zone at native Retina sharpness while gently blurring and vignetting peripheral screen chrome behind your pointer.
+              Blurring text directly under your eyes makes them work harder. rooye keeps your reading area clear and gently softens the rest of the screen as your pointer moves.
             </p>
           </div>
         </div>
@@ -117,18 +103,18 @@ b[i] = y * mult.b
           </div>
           <figcaption>
             <span class="fig-num">fig. 01</span>
-            <span>Desktop recording of rooye toggling on and gliding behind the pointer.</span>
+            <span>Desktop preview showing rooye turning on and smoothly following your pointer.</span>
           </figcaption>
         </figure>
       </section>
 
       <section class="block">
         <div class="block-head">
-          <div class="block-label">02 / Interface</div>
+          <div class="block-label">02 / Controls</div>
           <div class="block-copy">
-            <h2>Native Liquid Glass menubar controls and 20-20-20 breaks.</h2>
+            <h2>Lives quietly in your menu bar.</h2>
             <p>
-              Four presets, bedtime-aware Circadian Auto mode (CIE S 026 cyan-blue curve), and active-time 20-20-20 breaks that pause automatically when you step away.
+              Switch between four presets, turn on automatic evening warmth before bed, or tune warmth, matte paper, edge blur, and vignette live. Gentle 20-20-20 breaks pause automatically when you step away.
             </p>
           </div>
         </div>
@@ -139,7 +125,7 @@ b[i] = y * mult.b
             </div>
             <figcaption>
               <span class="fig-num">fig. 02</span>
-              <span>Menubar popover controls.</span>
+              <span>Menubar controls.</span>
             </figcaption>
           </figure>
           <figure>
@@ -148,56 +134,23 @@ b[i] = y * mult.b
             </div>
             <figcaption>
               <span class="fig-num">fig. 03</span>
-              <span>20-second eye rest overlay.</span>
+              <span>20-second eye rest reminder.</span>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="block">
-        <div class="block-head">
-          <div class="block-label">03 / Specifications</div>
-          <div class="block-copy">
-            <h2>Built to stay cheap, quiet, and band-free.</h2>
-          </div>
-        </div>
-        <table class="specs">
-          <tbody>
-            <tr>
-              <th>Color &amp; matte curve</th>
-              <td>10-bit hardware display LUT (1024 entries via <code>CGSetDisplayTransferByTable</code>, 0% GPU).</td>
-            </tr>
-            <tr>
-              <th>Edge blur &amp; vignette</th>
-              <td>16-bit per component (65,536-level) radial masks with full-bit-depth compositing and zero color banding.</td>
-            </tr>
-            <tr>
-              <th>Circadian schedule</th>
-              <td>Optional CIE S 026 melanopic ramp across daytime, sunset, pre-sleep (3 hours before bed), and night.</td>
-            </tr>
-            <tr>
-              <th>Footprint</th>
-              <td>~460 KB stripped native Swift binary, 0% idle CPU, multi-display aware, hidden from screenshots by default.</td>
-            </tr>
-            <tr>
-              <th>Permissions</th>
-              <td>None. No Screen Recording, no Accessibility, no network access, no telemetry.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
       <section class="block install">
         <div class="install-body">
-          <div class="block-label">04 / Install</div>
+          <div class="block-label">03 / Install</div>
           <div>
             <ol class="install-steps">
               <li><a href="https://github.com/MarcusMathiassen/rooye/releases/latest/download/rooye-macOS.zip">Download rooye-macOS.zip</a> and unzip it.</li>
               <li>Move <code>rooye.app</code> to <code>/Applications</code> and open it.</li>
-              <li>Click the eye icon in your menu bar to adjust presets or enable Launch at Login.</li>
+              <li>Click the eye icon in your menu bar to adjust presets or turn on Launch at Login.</li>
             </ol>
             <p class="install-note">
-              rooye is free and ad-hoc signed. If macOS Gatekeeper asks on first launch, right-click the app and choose Open, or run <code>xattr -cr /Applications/rooye.app</code>.
+              Free and open source, with no permissions required. If macOS asks on first launch, right-click the app and choose Open, or run <code>xattr -cr /Applications/rooye.app</code>.
             </p>
           </div>
         </div>
