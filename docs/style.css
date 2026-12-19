@@ -1,13 +1,19 @@
 :root {
-  --paper: #ede9e0;
-  --paper-alt: #e4dfd4;
-  --ink: #1a1816;
-  --ink-soft: #5c564e;
-  --rule: rgba(26, 24, 22, 0.14);
-  --rule-strong: rgba(26, 24, 22, 0.28);
-  --accent: #a65414;
+  --bg: #131210;
+  --bg-elevated: #1b1917;
+  --ink: #ece7df;
+  --ink-soft: #9e968b;
+  --rule: rgba(236, 231, 223, 0.12);
+  --rule-strong: rgba(236, 231, 223, 0.24);
+  --accent: #e89b3c;
   --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+
+  /* Live optical variables updated by rooye-live.js */
+  --fx: 50%;
+  --fy: 46%;
+  --edge-blur: 3.2px;
+  --vignette: 0.34;
 }
 
 * {
@@ -15,7 +21,7 @@
 }
 
 html {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -24,18 +30,154 @@ html {
 
 body {
   margin: 0;
-  padding: 0 24px;
+  background: var(--bg);
   line-height: 1.55;
+  overflow-x: hidden;
 }
 
 a {
   color: inherit;
 }
 
+/* Main page wrapper receives the exact live 10-bit RGB HardwareDisplayLUT curve via SVG filter */
+.viewport-filtered {
+  min-height: 100vh;
+  padding: 0 24px;
+  background: var(--bg);
+  filter: url(#rooye-lut);
+  transition: filter 0.2s ease;
+}
+
+body.rooye-off .viewport-filtered {
+  filter: none;
+}
+
+/* Live Pointer-Following Edge Blur Overlay (mirrors ScreenOverlayWindow Tier 2) */
+.rooye-edge-blur {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  -webkit-backdrop-filter: blur(var(--edge-blur));
+  backdrop-filter: blur(var(--edge-blur));
+  -webkit-mask-image: radial-gradient(
+    ellipse 56% 56% at var(--fx) var(--fy),
+    transparent 46%,
+    rgba(0, 0, 0, 0.32) 72%,
+    rgba(0, 0, 0, 0.85) 92%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 56% 56% at var(--fx) var(--fy),
+    transparent 46%,
+    rgba(0, 0, 0, 0.32) 72%,
+    rgba(0, 0, 0, 0.85) 92%,
+    #000 100%
+  );
+  transition: opacity 0.25s ease;
+}
+
+/* Live Pointer-Following Warm Espresso Vignette Overlay */
+.rooye-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 41;
+  background: radial-gradient(
+    ellipse 62% 62% at var(--fx) var(--fy),
+    rgba(16, 10, 5, 0) 44%,
+    rgba(16, 10, 5, calc(var(--vignette) * 0.42)) 74%,
+    rgba(16, 10, 5, var(--vignette)) 100%
+  );
+  transition: opacity 0.25s ease;
+}
+
+body.rooye-off .rooye-edge-blur,
+body.rooye-off .rooye-vignette {
+  opacity: 0;
+}
+
+/* 20-20-20 Live Break Veil */
+.rooye-break-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 44px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  background: rgba(14, 9, 4, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+.rooye-break-veil.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.break-pill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(24, 19, 14, 0.86);
+  border: 1px solid rgba(232, 155, 60, 0.36);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  color: #f4eee6;
+}
+
+.break-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid var(--accent);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.break-text strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.break-text span {
+  font-size: 12px;
+  color: #bfb5a8;
+}
+
+.break-skip {
+  margin-left: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.break-skip:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Editorial page container */
 .page {
   max-width: 840px;
   margin: 0 auto;
-  padding: 28px 0 80px;
+  padding: 28px 0 110px;
 }
 
 /* Top bar */
@@ -59,7 +201,6 @@ a {
   font-family: var(--mono);
   font-size: 11.5px;
   color: var(--ink-soft);
-  letter-spacing: 0.01em;
 }
 
 .meta a {
@@ -112,23 +253,23 @@ a {
   width: 100%;
   padding: 13px 16px;
   background: var(--ink);
-  color: var(--paper);
+  color: #141312;
   text-decoration: none;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: 6px;
   border: 1px solid var(--ink);
-  transition: background 0.14s ease, color 0.14s ease;
+  transition: opacity 0.14s ease;
 }
 
 .download-btn:hover {
-  background: #2e2a26;
+  opacity: 0.9;
 }
 
 .download-btn .size {
   font-family: var(--mono);
   font-size: 11.5px;
-  opacity: 0.72;
+  opacity: 0.65;
 }
 
 .download-sub {
@@ -146,6 +287,66 @@ a {
   color: var(--ink);
 }
 
+/* Interactive live reading surface (real #FFF paper + dark code under live LUT & pointer focus) */
+.live-surface {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.surface-code,
+.surface-paper {
+  border-radius: 6px;
+  padding: 20px 22px;
+  border: 1px solid var(--rule-strong);
+  font-size: 13px;
+}
+
+.surface-code {
+  background: #0d0e12;
+  color: #d7deeb;
+  font-family: var(--mono);
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.surface-code .c-dim { color: #677285; }
+.surface-code .c-kw { color: #c78ff2; }
+.surface-code .c-fn { color: #6ec4ff; }
+.surface-code .c-num { color: #f4be70; }
+
+.surface-paper {
+  background: #ffffff;
+  color: #1c1d21;
+  line-height: 1.55;
+}
+
+.surface-paper .paper-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #2c66d6;
+  margin-bottom: 6px;
+}
+
+.surface-paper h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111215;
+}
+
+.surface-paper p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: #363942;
+}
+
+.surface-paper p:last-child {
+  margin-bottom: 0;
+}
+
 /* Figures */
 figure {
   margin: 0;
@@ -155,7 +356,7 @@ figure {
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--rule-strong);
-  background: #141210;
+  background: #0e0d0c;
 }
 
 .frame video,
@@ -261,7 +462,7 @@ figcaption {
 .install code {
   font-family: var(--mono);
   font-size: 12px;
-  background: var(--paper-alt);
+  background: var(--bg-elevated);
   border: 1px solid var(--rule);
   padding: 1px 6px;
   border-radius: 4px;
@@ -279,7 +480,6 @@ figcaption {
   margin: 0;
   padding-left: 18px;
   font-size: 14.5px;
-  color: var(--ink);
 }
 
 .install-steps li {
@@ -316,8 +516,202 @@ footer a:hover {
   border-bottom-color: var(--ink);
 }
 
+/* Live Floating Menubar-Style Controls (unfiltered, always crisp above overlay) */
+.live-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  width: 276px;
+  border-radius: 16px;
+  background: rgba(24, 22, 20, 0.84);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 245, 230, 0.16);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  color: #efe9e0;
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.live-dock.collapsed {
+  width: auto;
+}
+
+.live-dock.collapsed .dock-body {
+  display: none;
+}
+
+.dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 245, 230, 0.08);
+}
+
+.live-dock.collapsed .dock-head {
+  border-bottom: none;
+}
+
+.dock-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 0;
+  font-family: inherit;
+}
+
+.dock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+body.rooye-off .dock-dot {
+  background: #6c655c;
+}
+
+.dock-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dock-toggle {
+  appearance: none;
+  width: 30px;
+  height: 17px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.16s ease;
+  margin: 0;
+}
+
+.dock-toggle:checked {
+  background: var(--accent);
+}
+
+.dock-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.16s ease;
+}
+
+.dock-toggle:checked::after {
+  transform: translateX(13px);
+}
+
+.dock-collapse {
+  background: none;
+  border: none;
+  color: #a49b90;
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.dock-collapse:hover {
+  color: #fff;
+}
+
+.dock-body {
+  padding: 11px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dock-presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.preset-btn {
+  padding: 5.5px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 230, 0.1);
+  background: rgba(255, 245, 230, 0.05);
+  color: #c2b9ad;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+}
+
+.preset-btn.active {
+  background: rgba(232, 155, 60, 0.24);
+  border-color: rgba(232, 155, 60, 0.55);
+  color: #fff;
+}
+
+.dock-slider label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  color: #d6cec3;
+  font-size: 11.5px;
+}
+
+.dock-slider output {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: #9e968b;
+}
+
+.dock-slider input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.dock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2px;
+  font-size: 11.5px;
+  color: #d6cec3;
+}
+
+.dock-mini-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 230, 0.15);
+  background: rgba(255, 245, 230, 0.08);
+  color: #efe9e0;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.dock-mini-btn:hover {
+  background: rgba(255, 245, 230, 0.15);
+}
+
 @media (max-width: 720px) {
   .intro,
+  .live-surface,
   .block-head,
   .pair,
   .install-body {
@@ -333,5 +727,11 @@ footer a:hover {
   footer {
     flex-direction: column;
     gap: 6px;
+  }
+
+  .live-dock {
+    right: 12px;
+    bottom: 12px;
+    width: 248px;
   }
 }
